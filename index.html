@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Restaurante La Ventica | Almansa — Comer bien como en casa</title>
+<meta name="description" content="Demo de web para Restaurante La Ventica en Almansa. Carta, platos, opiniones y reserva por teléfono.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#20351f;background:#fffaf2}a{color:inherit;text-decoration:none}
+.top{min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:12px 5vw;background:#fffdf8;border-bottom:1px solid #eee3d2;position:sticky;top:0;z-index:10}
+.logo{display:flex;align-items:center;gap:14px;white-space:nowrap}.v{width:58px;height:58px;border:1px solid #7b8b67;border-radius:50%;display:grid;place-items:center;font-size:34px;color:#40543a;position:relative}.v:after{content:"🌿";position:absolute;right:-8px;top:-8px;font-size:18px}
+.logo b{font-size:28px;letter-spacing:.08em;font-weight:500}.logo small{display:block;letter-spacing:.45em;font-size:11px;text-align:center;margin-top:3px}
+nav{display:flex;gap:32px;font-family:Arial,sans-serif;font-size:15px}nav a:first-child{color:#b85c38;border-bottom:2px solid #b85c38;padding-bottom:6px}
+.actions{display:flex;align-items:center;gap:24px;font-family:Arial,sans-serif;white-space:nowrap}.btn{background:#b85c38;color:#fff;padding:15px 26px;border-radius:999px;font-family:Arial,sans-serif;display:inline-block;box-shadow:0 10px 24px #b85c3833}.btn:hover{background:#a34e2f}
+.hero{display:grid;grid-template-columns:1.02fr .98fr;min-height:660px;background:linear-gradient(100deg,#fff6e9,#fffaf2 55%,#f7ead8);overflow:hidden}
+.copy{padding:70px 3vw 46px 7vw}.eyebrow{font-family:Arial,sans-serif;letter-spacing:.28em;color:#b85c38;font-size:13px;text-transform:uppercase}
+h1{font-size:clamp(58px,6.7vw,102px);line-height:.96;font-weight:400;margin:24px 0}h1 em{color:#b85c38}.copy>p{font-family:Arial,sans-serif;font-size:19px;line-height:1.6;max-width:560px;color:#333}
+.rating{font-family:Arial,sans-serif;margin:28px 0;font-size:17px}.g{font-weight:700;color:#4285f4}.stars{color:#f4a900;letter-spacing:3px}
+.outline{border:1px solid #40543a;padding:14px 28px;border-radius:999px;font-family:Arial,sans-serif;margin-left:14px;display:inline-block;background:#fff8}
+.info{display:flex;gap:0;margin-top:44px;font-family:Arial,sans-serif;font-size:14px;line-height:1.45}.info div{border-right:1px solid #ddd0bd;padding:0 24px}.info div:first-child{padding-left:0}.info div:last-child{border:0}
+.photo{background:url(hero.jpg) center/cover;border-radius:48% 0 0 48%/55% 0 0 55%;min-height:660px;position:relative}
+.salon{position:absolute;left:-76px;bottom:54px;background:#fff;border-radius:18px;padding:14px 20px 14px 14px;box-shadow:0 18px 45px #0003;font-family:Arial,sans-serif;display:flex;gap:16px;align-items:center;max-width:340px}
+.salon img{width:92px;height:76px;object-fit:cover;border-radius:12px}.salon b{font-family:Georgia,serif;font-size:21px;font-weight:500;display:block;margin-bottom:5px}.salon span{color:#555;line-height:1.4}.salon i{font-style:normal;font-size:24px;color:#b85c38}
+.features{display:grid;grid-template-columns:repeat(3,1fr);padding:42px 7vw;background:#fffdf8;border-bottom:1px solid #f0e4d3}.features article{display:flex;gap:22px;padding:0 38px;border-right:1px solid #eee3d2}.features article:first-child{padding-left:0}.features article:last-child{border:0}.icon{font-size:42px;color:#40543a}.features h3{font-size:24px;font-weight:500;margin:4px 0 8px}.features p,.dishes p,.menu p{font-family:Arial,sans-serif;line-height:1.55;color:#555;margin:0}
+.dishes{padding:68px 7vw 54px;display:grid;grid-template-columns:.72fr 2.28fr;gap:44px;align-items:start}.dishes h2,.menu h2{font-size:54px;font-weight:400;line-height:1.05;margin:18px 0}.dishes h2:after{content:"";display:block;width:72px;border-bottom:3px solid #b85c38;margin-top:24px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.dish{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 12px 32px #0001}.dish img{width:100%;height:220px;object-fit:cover;display:block}.dish div{padding:20px}.dish h3{font-size:23px;font-weight:500;margin:0 0 7px}.price{color:#20351f;font-family:Arial,sans-serif;font-weight:700;margin-top:14px;display:block}.note{grid-column:2;font-family:Arial,sans-serif;font-size:13px;color:#777;margin-top:-8px}
+.menu{padding:64px 7vw;background:#fffdf8;display:grid;grid-template-columns:.8fr 2.2fr;gap:44px}.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.menu-card{background:#fffaf2;border:1px solid #eee3d2;border-radius:20px;padding:28px}.menu-card h3{font-size:28px;font-weight:500;margin:0 0 16px}.menu-card li{font-family:Arial,sans-serif;line-height:1.9;color:#444}.menu-card ul{padding-left:20px;margin:0}
+.cta{background:#20351f;color:#fff6e9;text-align:center;padding:68px 20px}.cta h2{font-size:48px;font-weight:400;margin:14px 0}.cta p{font-family:Arial,sans-serif}
+footer{padding:28px 7vw;font-family:Arial,sans-serif;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;background:#fffdf8}
+@media(max-width:1050px){nav{display:none}.hero{grid-template-columns:1fr}.photo{min-height:500px;border-radius:0}.salon{left:22px}.dishes,.menu{grid-template-columns:1fr}.note{grid-column:1}}
+@media(max-width:760px){.top{padding:12px 18px}.actions span{display:none}.logo b{font-size:21px}.v{width:46px;height:46px}.btn{padding:12px 18px}.copy{padding:48px 24px}h1{font-size:58px}.outline{margin:12px 0 0}.info{flex-wrap:wrap;gap:18px}.info div{padding:0 16px 0 0}.photo{min-height:430px}.salon{right:16px;max-width:none}.features,.grid,.menu-grid{grid-template-columns:1fr}.features{padding:34px 24px}.features article{border:0;padding:14px 0}.dishes,.menu{padding:48px 24px}.dishes h2,.menu h2{font-size:42px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Restaurante La Ventica","telephone":"+34 967 58 20 27","address":{"@type":"PostalAddress","addressLocality":"Almansa","addressCountry":"ES"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.6","reviewCount":"209"}}</script>
+</head><body>
+<header class="top"><a class="logo" href="#inicio"><span class="v">V</span><span><b>LA VENTICA</b><small>ALMANSA</small></span></a>
+<nav><a href="#inicio">Inicio</a><a href="#carta">Carta</a><a href="#nosotros">Nosotros</a><a href="#galeria">Galería</a><a href="#opiniones">Opiniones</a><a href="#contacto">Contacto</a></nav>
+<div class="actions"><span>☎ 967 58 20 27</span><a class="btn" href="tel:+34967582027">Reservar mesa →</a></div></header>
+<main>
+<section class="hero" id="inicio"><div class="copy"><div class="eyebrow">Restaurante · Almansa</div>
+<h1>Comer bien<br><em>como en casa</em></h1>
+<p>Cocina mediterránea de temporada, producto de proximidad y el sabor de siempre en pleno corazón de Almansa.</p>
+<div class="rating"><span class="g">G</span> <span class="stars">★★★★★</span> <b>4,6</b> · 209 reseñas en Google</div>
+<a class="btn" href="tel:+34967582027">Reservar ▣</a><a class="outline" href="#carta">Ver carta →</a>
+<div class="info"><div>⌖ Almansa<br>Cómo llegar en Google Maps</div><div>◷ Horarios<br>Editables con vuestros datos</div><div>🌿 Producto local<br>Mediterráneo y de la tierra</div></div></div>
+<div class="photo" role="img" aria-label="Paella de marisco servida en La Ventica"><div class="salon"><img src="salon.jpg" alt="Salón principal"><div><b>Salón principal</b><span>Comidas familiares<br>y celebraciones</span></div><i>→</i></div></div></section>
+
+<section class="features" id="nosotros">
+<article><div class="icon">🍽</div><div><h3>Cocina de temporada</h3><p>Arroz, carnes a la brasa y pescados del día.</p></div></article>
+<article><div class="icon">🍷</div><div><h3>Bodega y vinos</h3><p>Para acompañar cada plato y cada celebración.</p></div></article>
+<article><div class="icon">👥</div><div><h3>Ambiente familiar</h3><p>Ideal para comidas y celebraciones.</p></div></article></section>
+
+<section class="dishes" id="galeria"><div><div class="eyebrow">Nuestros platos</div><h2>Sabores que saben a casa</h2><p>Una selección de la casa, presentada con la misma imagen cuidada que verán vuestros clientes.</p></div>
+<div class="grid">
+<article class="dish"><img src="ensalada.jpg" alt="Ensalada de la huerta"><div><h3>Ensalada de la huerta</h3><p>Tomate, ventresca y oliva de Almansa</p><span class="price">12,50 €</span></div></article>
+<article class="dish"><img src="paella.jpg" alt="Paella de marisco"><div><h3>Paella de marisco</h3><p>Para compartir · Mín. 2 personas</p><span class="price">19,00 € / persona</span></div></article>
+<article class="dish"><img src="cordero.jpg" alt="Cordero a la brasa"><div><h3>Cordero a la brasa</h3><p>Con romero y patatas asadas</p><span class="price">18,50 €</span></div></article>
+</div><p class="note">Platos y precios de demostración, editables con vuestra carta real.</p></section>
+
+<section class="menu" id="carta"><div><div class="eyebrow">Carta y menús</div><h2>Para cada día y cada celebración</h2><p>Menú del día, carta completa y opciones para grupos, todo editable sin complicaciones.</p></div>
+<div class="menu-grid">
+<article class="menu-card"><h3>Menú del día</h3><ul><li>Primeros de temporada</li><li>Segundos caseros</li><li>Postre o café</li><li>Bebida incluida</li></ul></article>
+<article class="menu-card"><h3>Arroces y brasa</h3><ul><li>Paella de marisco</li><li>Arroces para compartir</li><li>Cordero a la brasa</li><li>Platos de temporada</li></ul></article>
+<article class="menu-card"><h3>Para empezar</h3><ul><li>Ensalada de la huerta</li><li>Entrantes para compartir</li><li>Producto local</li><li>Sugerencias del día</li></ul></article>
+<article class="menu-card"><h3>Grupos y celebraciones</h3><ul><li>Comidas familiares</li><li>Celebraciones</li><li>Menús para grupos</li><li>Reserva por teléfono</li></ul></article>
+</div></section>
+
+<section class="cta" id="opiniones"><div class="stars">★★★★★</div><h2>4,6 en Google · 209 reseñas</h2><p>Gracias a quienes ya nos han visitado.</p><a class="btn" href="tel:+34967582027">Llamar y reservar · 967 58 20 27</a></section>
+</main>
+<footer id="contacto"><span>La Ventica · Almansa</span><a href="tel:+34967582027">967 58 20 27</a><span>Demo editable</span></footer>
+</body></html>
